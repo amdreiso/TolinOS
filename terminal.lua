@@ -1,58 +1,55 @@
+local cmd = require("lib.commands")
 
-local Command = require("lib.commands")
-
-local Terminal = {
+local terminal = {
 	logs = {},
 }
 
-function Terminal.draw(x, y)
-	for i=1, #Terminal.logs do
-		local log = Terminal.logs[i]
+function terminal.draw(x, y)
+	for i=1, #terminal.logs do
+		local log = terminal.logs[i]
 
 		draw_text(log.str, x, y - i, log.color)
 	end
 end
 
-function Terminal.token(str, color)
+function terminal.token(str, color)
 	return {
 		str = str,
 		color = color,
 	}
 end
 
-function Terminal.pushln(str, color)
+function terminal.pushln(str, color)
 	str = string.gsub(str, "\t", "  ")
 	local lines = string_split(str, "\n")
 	for i=1, #lines do
-		table.insert(Terminal.logs, 1, Terminal.token(lines[i], color or WHITE))
+		table.insert(terminal.logs, 1, terminal.token(lines[i], color or WHITE))
 	end
 end
 
-function Terminal.push(str, color)
-	string.gsub(str, "\t", "    ")
-
-	table.insert(Terminal.logs, 1, Terminal.token(str, color or WHITE))
+function terminal.push(str, color)
+	str = string.gsub(str, "\t", "    ")
+	table.insert(terminal.logs, 1, terminal.token(str, color or WHITE))
 end
 
-function Terminal.error(str)
-	table.insert(Terminal.logs, 1, Terminal.token("  "..str, RED))
+function terminal.error(str)
+	table.insert(terminal.logs, 1, terminal.token("  "..str, RED))
 end
 
-function Terminal.run(str)
+function terminal.run(str)
 	local args = string_split(str, " ")
-	local cmd = table.remove(args, 1)
+	local command = table.remove(args, 1)
 
-	Terminal.push("> " .. str, hex_to_color(0xaaaaaa))
+	terminal.push("> " .. str, hex_to_color(0xaaaaaa))
 
-	local lookup = Command.get(cmd)
+	local lookup = cmd.get(command)
 
 	if lookup == nil then 
-		Terminal.error("Command '"..cmd.."' not found.")
+		terminal.error("Command '"..command.."' not found.")
 		return
 	end
 
-	lookup.call(args)
+	lookup.callback(args)
 end
 
-return Terminal
-
+return terminal

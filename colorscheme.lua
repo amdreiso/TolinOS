@@ -1,5 +1,3 @@
-
-
 local c = {}
 local hc = hex_to_color
 
@@ -16,4 +14,3 @@ c.background = hc(0x181818)
 c.text_color = hc(0xffffff)
 
 return c
-

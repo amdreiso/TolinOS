@@ -1,75 +1,84 @@
 
-local Command = {
+local cmd = {
 	list = {},
 }
 
-function Command.set(name, fn, argc)
-	Command.list[name] = {
-		call = fn,
+function cmd.set(name, fn, argc)
+	cmd.list[name] = {
+		callback = fn,
 		argc = argc or 0
 	}
 end
 
-function Command.get(name)
-	return Command.list[name]
+function cmd.get(name)
+	return cmd.list[name]
 end
 
 -- Built-ins
-Command.set("exit", function(args)
+cmd.set("exit", function(args)
 	os.exit()
 end)
 
-Command.set("whoami", function(args)
-	Terminal.pushln("andy")
+cmd.set("whoami", function(args)
+	terminal.pushln("andy")
 end)
 
-Command.set("echo", function(args)
+cmd.set("echo", function(args)
 	local final = ""
 	for _, arg in ipairs(args) do
 		final = final .. arg .." "
 	end
-	Terminal.pushln(final)
+	terminal.pushln(final)
 end)
 
-Command.set("clear", function(args)
-	Terminal.logs = {}
+cmd.set("clear", function(args)
+	terminal.logs = {}
 end)
 
-Command.set("greeting", function(args)
-	Terminal.push("	     .->    (`-')  _                             <-. (`-')   (`-')  _    (`-')               ", 	 hsv_to_rgb(0,   255, 255));
-	Terminal.push(" (`(`-')/`) ( OO).-/  <-.    _             .->      \\(OO )_  ( OO).-/    ( OO).->       .->   ", 	 hsv_to_rgb(16,  255, 255));
-	Terminal.push(",-`( OO).',(,------.,--. )   \\-,-----.(`-')----. ,--./  ,-.)(,------.    /    '._  (`-')----. ", 	 hsv_to_rgb(32,  255, 255));
-	Terminal.push("|  |\\  |  | |  .---'|  (`-')  |  .--./( OO).-.  '|   `.'   | |  .---'    |'--...__)( OO).-.  '", 	 hsv_to_rgb(48,  255, 255));
-	Terminal.push("|  | '.|  |(|  '--. |  |OO ) /_) (`-')( _) | |  ||  |'.'|  |(|  '--.     `--.  .--'( _) | |  |", 	 hsv_to_rgb(64,  255, 255));
-	Terminal.push("|  |.'.|  | |  .--'(|  '__ | ||  |OO ) \\|  |)|  ||  |   |  | |  .--'        |  |    \\|  |)|  |", 	 hsv_to_rgb(80,  255, 255));
-	Terminal.push("|   ,'.   | |  `---.|     |'(_'  '--'\\  '  '-'  '|  |   |  | |  `---.       |  |     '  '-'  '", 	 hsv_to_rgb(96,  255, 255));
-	Terminal.push("`--'   '--' `------'`-----'    `-----'   `-----' `--'   `--' `------'       `--'      `-----' ", 	 hsv_to_rgb(112, 255, 255));
-	Terminal.push("                                 <-. (`-')_  (`-').->                    (`-')  _             ", 	 hsv_to_rgb(128, 255, 255));
-	Terminal.push("             _             .->      \\( OO) ) ( OO)_      .->      <-.    ( OO).-/             ", 	 hsv_to_rgb(144, 255, 255));
-	Terminal.push("             \\-,-----.(`-')----. ,--./ ,--/ (_)--\\_)(`-')----.  ,--. )  (,------.             ", 	 hsv_to_rgb(160, 255, 255));
-	Terminal.push("              |  .--./( OO).-.  '|   \\ |  | /    _ /( OO).-.  ' |  (`-') |  .---'             ", 	 hsv_to_rgb(176, 255, 255));
-	Terminal.push("             /_) (`-')( _) | |  ||  . '|  |)\\_..`--.( _) | |  | |  |OO )(|  '--.              ", 	 hsv_to_rgb(192, 255, 255));
-	Terminal.push("             ||  |OO ) \\|  |)|  ||  |\\    | .-._)   \\\\|  |)|  |(|  '__ | |  .--'              ",  hsv_to_rgb(208, 255, 255));
-	Terminal.push("            (_'  '--'\\  '  '-'  '|  | \\   | \\       / '  '-'  ' |     |' |  `---.             ", 	 hsv_to_rgb(224, 255, 255));
-	Terminal.push("               `-----'   `-----' `--'  `--'  `-----'   `-----'  `-----'  `------'             ", 	 hsv_to_rgb(240, 255, 255));
+cmd.set("greeting", function(args)
+	terminal.push("	     .->    (`-')  _                             <-. (`-')   (`-')  _    (`-')               ", 	 hsv_to_rgb(0,   255, 255));
+	terminal.push(" (`(`-')/`) ( OO).-/  <-.    _             .->      \\(OO )_  ( OO).-/    ( OO).->       .->   ", 	 hsv_to_rgb(16,  255, 255));
+	terminal.push(",-`( OO).',(,------.,--. )   \\-,-----.(`-')----. ,--./  ,-.)(,------.    /    '._  (`-')----. ", 	 hsv_to_rgb(32,  255, 255));
+	terminal.push("|  |\\  |  | |  .---'|  (`-')  |  .--./( OO).-.  '|   `.'   | |  .---'    |'--...__)( OO).-.  '", 	 hsv_to_rgb(48,  255, 255));
+	terminal.push("|  | '.|  |(|  '--. |  |OO ) /_) (`-')( _) | |  ||  |'.'|  |(|  '--.     `--.  .--'( _) | |  |", 	 hsv_to_rgb(64,  255, 255));
+	terminal.push("|  |.'.|  | |  .--'(|  '__ | ||  |OO ) \\|  |)|  ||  |   |  | |  .--'        |  |    \\|  |)|  |", 	 hsv_to_rgb(80,  255, 255));
+	terminal.push("|   ,'.   | |  `---.|     |'(_'  '--'\\  '  '-'  '|  |   |  | |  `---.       |  |     '  '-'  '", 	 hsv_to_rgb(96,  255, 255));
+	terminal.push("`--'   '--' `------'`-----'    `-----'   `-----' `--'   `--' `------'       `--'      `-----' ", 	 hsv_to_rgb(112, 255, 255));
+	terminal.push("                                 <-. (`-')_  (`-').->                    (`-')  _             ", 	 hsv_to_rgb(128, 255, 255));
+	terminal.push("             _             .->      \\( OO) ) ( OO)_      .->      <-.    ( OO).-/             ", 	 hsv_to_rgb(144, 255, 255));
+	terminal.push("             \\-,-----.(`-')----. ,--./ ,--/ (_)--\\_)(`-')----.  ,--. )  (,------.             ", 	 hsv_to_rgb(160, 255, 255));
+	terminal.push("              |  .--./( OO).-.  '|   \\ |  | /    _ /( OO).-.  ' |  (`-') |  .---'             ", 	 hsv_to_rgb(176, 255, 255));
+	terminal.push("             /_) (`-')( _) | |  ||  . '|  |)\\_..`--.( _) | |  | |  |OO )(|  '--.              ", 	 hsv_to_rgb(192, 255, 255));
+	terminal.push("             ||  |OO ) \\|  |)|  ||  |\\    | .-._)   \\\\|  |)|  |(|  '__ | |  .--'              ",  hsv_to_rgb(208, 255, 255));
+	terminal.push("            (_'  '--'\\  '  '-'  '|  | \\   | \\       / '  '-'  ' |     |' |  `---.             ", 	 hsv_to_rgb(224, 255, 255));
+	terminal.push("               `-----'   `-----' `--'  `--'  `-----'   `-----'  `-----'  `------'             ", 	 hsv_to_rgb(240, 255, 255));
 end)
 
-Command.set("cat", function(args)
+cmd.set("cat", function(args)
 	local f = io.open(args[1], "r")
 	if not f then
-		Terminal.error("File '"..args[1].."' not found.")
+		terminal.error("File '"..args[1].."' not found.")
 		return
 	end
 	local content = f:read("*a")
 	f:close()
-	Terminal.pushln(content)
+	terminal.pushln(content)
 end)
 
-Command.set("touch", function(args)
+cmd.set("touch", function(args)
 	local f = io.open(args[1], "w")
 	f:write("")
 	f:close()
 end)
 
-return Command
+cmd.set("ls", function(args)
+	for file in lfs.dir(lfs.currentdir()) do
+		if file ~= "." and file ~= ".." then
+			local name = file:gsub("%..*$", "")
+			terminal.push(file)
+		end
+	end
+end)
+
+return cmd 
 
